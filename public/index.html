@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Video Downloader</title>
+        <link rel="stylesheet" href="/css/styles.css" />
+        <script type="module" src="/js/app.js"></script>
+    </head>
+
+    <body>
+        <h1>Video Downloader</h1>
+        <p id="status-message" aria-live="polite">Enter URL below:</p>
+
+        <div id="download-progress" hidden>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div id="progress-label" class="progress-label"></div>
+        </div>
+
+        <div id="log-output" hidden></div>
+
+        <!-- Shown on Apple devices when the video won't play because it's encoded in VP9 -->
+        <div id="apple-warning" class="warning-panel" role="alert" hidden>
+            <p id="apple-warning-message"></p>
+            <div class="warning-options">
+                <div id="download-anyway-option" class="warning-option">
+                    <button id="download-anyway-button" class="secondary" type="button">Download anyway</button>
+                    <p id="download-anyway-hint" class="hint"></p>
+                </div>
+                <div id="convert-to-h264-option" class="warning-option">
+                    <button id="convert-to-h264-button" type="button">Convert to H.264</button>
+                    <p id="convert-to-h264-hint" class="hint"></p>
+                </div>
+                <div id="download-h264-option" class="warning-option">
+                    <button id="download-h264-button" type="button">Get compatible version</button>
+                    <p id="download-h264-hint" class="hint"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="finished-actions" class="button-row" hidden>
+            <a id="download-again-link" class="button-link">Download again</a>
+            <button id="new-download-button" type="button">Download another video</button>
+        </div>
+        <button id="cancel-button" class="secondary" type="button" hidden>Cancel</button>
+
+        <form id="download-form">
+            <input id="url-input" type="text" inputmode="url" placeholder="URL" autocomplete="off" aria-label="Video URL" />
+            <div class="button-row">
+                <button id="download-button" type="submit">Download</button>
+                <button id="audio-only-button" type="submit">Download Audio Only</button>
+                <button id="advanced-options-toggle" type="button" aria-expanded="false" aria-controls="advanced-options">
+                    Advanced options
+                </button>
+            </div>
+
+            <div id="advanced-options" hidden>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <h3>Start Time</h3>
+                        <label class="radio">
+                            <input type="radio" name="startTimeMode" value="beginning" checked />
+                            <span>Start of video</span>
+                        </label>
+                        <div class="option-row">
+                            <label class="radio">
+                                <input type="radio" name="startTimeMode" value="custom" />
+                                <span>Custom</span>
+                            </label>
+                            <input type="text" id="custom-start-input" class="small-text-input" aria-label="Custom start time" disabled />
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <h3>End Time</h3>
+                        <label class="radio">
+                            <input type="radio" name="endTimeMode" value="end" checked />
+                            <span>End of video</span>
+                        </label>
+                        <div class="option-row">
+                            <label class="radio">
+                                <input type="radio" name="endTimeMode" value="custom" />
+                                <span>Custom</span>
+                            </label>
+                            <input type="text" id="custom-end-input" class="small-text-input" aria-label="Custom end time" disabled />
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <h3>File Type</h3>
+                        <label class="radio">
+                            <input type="radio" name="fileTypeMode" value="auto" checked />
+                            <span>Best quality (MP4 / M4A)</span>
+                        </label>
+                        <label class="radio">
+                            <input type="radio" name="fileTypeMode" value="original" />
+                            <span>Original file type</span>
+                        </label>
+                        <div class="option-row">
+                            <label class="radio">
+                                <input type="radio" name="fileTypeMode" value="custom" />
+                                <span>Custom</span>
+                            </label>
+                            <select id="custom-file-type-select" class="small-select" aria-label="Custom file type" disabled>
+                                <optgroup label="Video">
+                                    <option value="mp4">mp4</option>
+                                    <option value="mkv">mkv</option>
+                                    <option value="webm">webm</option>
+                                    <option value="mov">mov</option>
+                                </optgroup>
+                                <optgroup label="Audio only">
+                                    <option value="mp3">mp3</option>
+                                    <option value="m4a">m4a</option>
+                                    <option value="opus">opus</option>
+                                    <option value="flac">flac</option>
+                                    <option value="wav">wav</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <h3>Format</h3>
+                        <label class="radio">
+                            <input type="radio" name="formatMode" value="best" checked />
+                            <span>Best available format</span>
+                        </label>
+                        <div class="option-row">
+                            <label class="radio">
+                                <input type="radio" name="formatMode" value="custom" />
+                                <span>Custom</span>
+                            </label>
+                            <input type="text" id="custom-format-input" class="small-text-input" aria-label="Custom format" disabled />
+                        </div>
+                        <button id="list-formats-button" type="button">List formats</button>
+                    </div>
+                </div>
+                <p id="time-format-hint" hidden>Time must be in HH:MM:SS, MM:SS, or SS format</p>
+                <p id="formats-table-hint" class="hint" hidden>Click a row to use that format.</p>
+                <table id="formats-table" hidden></table>
+            </div>
+        </form>
+    </body>
+</html>
